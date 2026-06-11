@@ -1,0 +1,29 @@
+# --- Python (Arquivos temporários e compilações) ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# --- Segurança e Configurações locais (CRUCIAL) ---
+.env
+.env.local
+.env.*.local
+
+# --- IDEs e Editores de Código ---
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# --- Sistema Operacional ---
+.DS_Store
+Thumbs.db

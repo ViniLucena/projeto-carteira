@@ -1,0 +1,18 @@
+# --- Camada de Extração (ETL - yfinance) ---
+yfinance>=0.2.30
+pandas>=2.0.0
+numpy>=1.24.0
+
+# --- Camada de Banco de Dados (PostgreSQL / Supabase) ---
+SQLAlchemy>=2.0.0
+psycopg2-binary>=2.9.0
+python-dotenv>=1.0.0
+
+# --- Camada de Modelagem de Risco (Próximas Fases) ---
+# scipy>=1.10.0
+# Riskfolio-Lib>=4.0.0
+# PyPortfolioOpt>=1.5.0
+
+# --- Ferramentas de Desenvolvimento e Qualidade (Opcional, mas recomendado) ---
+# black>=23.0.0
+# flake8>=6.0.0
