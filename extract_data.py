@@ -24,6 +24,7 @@ def extrair_dados_mercado():
     data_inicio = data_fim - datetime.timedelta(days=3 * 365)
     print(f"Iniciando extração de {data_inicio} até {data_fim}...")
 
+    #3. Coleta e armazenamento dos ativos
     registros = []
     tickers_validos = []
 
@@ -51,7 +52,7 @@ def extrair_dados_mercado():
 
             # Usando pd.DatetimeIndex para acessar .date (para o Pylance não reclamar)
             datas = pd.DatetimeIndex(df_hist.index).date
-
+            # Criando um dataframe temporário para cada ticker
             df_temp = pd.DataFrame({
                 'date': datas,
                 'ticker': ticker.replace('.SA', ''),
@@ -77,6 +78,7 @@ def extrair_dados_mercado():
     # 4. Concatena tudo
     df_final = pd.concat(registros, ignore_index=True)
     df_final.sort_values(['ticker', 'date'], inplace=True)
+    df_final.reset_index(drop=True, inplace=True)
 
     print(f"\nExtração concluída: {len(tickers_validos)} ativos, {len(df_final)} registros.")
     return df_final, ativos

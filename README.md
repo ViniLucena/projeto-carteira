@@ -1,4 +1,4 @@
-# 📈 Fundo Pessoal: Engenharia de Software Aplicada à Análise de Risco Quantitativo
+# Fundo Pessoal: Engenharia de Software Aplicada à Análise de Risco Quantitativo
 
 Este projeto consiste no desenvolvimento de um sistema automatizado em Python para a gestão e análise estatística de risco de um portfólio pessoal de investimentos multimercado.
 
@@ -6,7 +6,7 @@ O objetivo principal é mitigar o risco de cauda e otimizar a alocação de capi
 
 ---
 
-## 🏗️ Arquitetura do Sistema e Pipeline de Dados
+## Arquitetura do Sistema e Pipeline de Dados
 
 O projeto é estruturado de forma modular, dividindo-se em três camadas:
 
@@ -16,7 +16,7 @@ O projeto é estruturado de forma modular, dividindo-se em três camadas:
 
 ---
 
-## 🎯 Escopo do MVP (Fase 1 - Concluída)
+## Escopo do MVP (Fase 1 - Concluída)
 
 Nesta primeira fase, o foco foi estabelecer a robustez da ingestão de dados e o cálculo das métricas de volatilidade e correlação base.
 
@@ -37,7 +37,7 @@ Nesta primeira fase, o foco foi estabelecer a robustez da ingestão de dados e o
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 - **Linguagem:** Python 3.11+
 - **Manipulação de Dados:** Pandas, NumPy
