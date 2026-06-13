@@ -1,6 +1,9 @@
+import os
 import datetime
 import pandas as pd
 import yfinance as yf
+from dotenv import load_dotenv
+from sqlalchemy import create_engine, text
 
 # Fallback para o type checker não reclamar
 try:
@@ -83,9 +86,76 @@ def extrair_dados_mercado():
     print(f"\nExtração concluída: {len(tickers_validos)} ativos, {len(df_final)} registros.")
     return df_final, ativos
 
+def carregar_dados_banco(df, mapeamento):
+    load_dotenv()
+    db_url = os.getenv("DATABASE_URL")
+    
+    if not db_url:
+        print("ERRO: DATABASE_URL não encontrada no .env")
+        return
+    
+    print("\nConectando ao banco de dados no supabase...")
+    engine = create_engine(db_url)
+    try:
+        with engine.connect() as conn:
+            # 1. Inserir os ativos na tabela assets (ignorando os que já existem)
+            print("Sincronizando o cadastro de ativos...")
+            for ticker, meta in mapeamento.items():
+                ticker_limpo = ticker.replace('.SA', '')
+                query = text("""
+                    INSERT INTO assets (ticker, name, asset_type)
+                    VALUES (:ticker, :name, :type)
+                    ON CONFLICT (ticker) DO NOTHING;
+                """)
+                conn.execute(query, {"ticker": ticker_limpo, "name": meta['name'], "type": meta['type']})
+            # Efetivando os inserts
+            conn.commit()
+            # 2. Recuperando os IDs no banco para fazer o relacionamento das tabelas
+            result = conn.execute(text("SELECT id, ticker FROM assets"))
+            mapa_ids = {row.ticker : row.id for row in result}
+            
+        # 3. Preparar o dataframe para a tabela asset_prices
+        print("Preparando dados de preço para a inserção...")
+        df_banco = df.copy()
+        
+        # Mapeia o nome do ticker para o id real no banco
+        df_banco['asset_id'] = df_banco['ticker'].map(mapa_ids)
+        
+        if df_banco['asset_id'].isna().any():
+            tickers_faltando = df_banco[df_banco['asset_id'].isna()]['ticker'].unique()
+            raise ValueError(f"Tickers sem ID no banco: {tickers_faltando}")
+        
+        # Filtrando apenas as colunas que a tabela asset_prices aceita
+        df_banco = df_banco[['asset_id', 'date', 'adj_close', 'volume']]
+        
+        # 4. Inserir os preços no banco com tratamento de duplicatas (Upsert)
+        print("Salvando histórico de preços e ignorando dados já existentes...")
+        
+        # Converte o DataFrame para uma lista de dicionários para usar com o SQLAlchemy
+        registros_precos = df_banco.to_dict(orient='records')
+        
+        with engine.connect() as conn:
+            query_upsert = text("""
+                INSERT INTO asset_prices (asset_id, date, adj_close, volume)
+                VALUES (:asset_id, :date, :adj_close, :volume)
+                ON CONFLICT (asset_id, date) DO NOTHING;
+            """)
+            
+            # O SQLAlchemy itera sobre os dicionários e insere um a um
+            # O que for repetido, o banco ignora
+            conn.execute(query_upsert, registros_precos)
+            conn.commit()
+            
+        print("Carga finalizada. Novas cotações (se houver) foram incluídas.")
+
+    except Exception as e:
+        print(f"Erro durante a carga no banco: {e}")
+    
 
 if __name__ == "__main__":
-    df, mapeamento = extrair_dados_mercado()
-    if df is not None:
-        print("\n--- AMOSTRA DO DATAFRAME TRATADO ---")
-        print(df.head(10))
+    # Fase de extração e transformação
+    df_final, mapeamento_ativos = extrair_dados_mercado()
+    
+    # Fase de carga no banco de dados
+    if df_final is not None:
+        carregar_dados_banco(df_final, mapeamento_ativos)
