@@ -54,7 +54,7 @@ Implementação do core matemático para análise quantitativa da carteira.
 ### 1. Clonar o repositório e configurar o ambiente virtual
 
 ```bash
-git clone [https://github.com/seu-usuario/seu-repositorio.git](https://github.com/seu-usuario/seu-repositorio.git)
+git clone [https://github.com/ViniLucena/projeto-carteira.git]
 cd seu-repositorio
 python -m venv .venv
 source .venv/bin/activate  # No Windows: .venv\Scripts\activate
