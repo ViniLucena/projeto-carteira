@@ -9,6 +9,9 @@ SQLAlchemy>=2.0.0
 psycopg2-binary>=2.9.0
 python-dotenv>=1.0.0
 
+# -- Biblioteca integração entre Jupyter e .py
+ipykernel
+
 # --- Camada de Modelagem de Risco (Próximas Fases) ---
 # scipy>=1.10.0
 # Riskfolio-Lib>=4.0.0
