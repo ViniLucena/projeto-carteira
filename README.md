@@ -1,27 +1,15 @@
-# --- Camada de Extração (ETL - yfinance) ---
+# Motor Quantitativo de Portfólio
 
-yfinance>=0.2.30
-pandas>=2.0.0
-numpy>=1.24.0
-curl_cffi>=0.15
+Uma aplicação Full-Stack para análise de risco e otimização de carteiras de investimento utilizando a Teoria Moderna do Portfólio (Fronteira Eficiente de Markowitz).
 
-# --- Camada de Banco de Dados (PostgreSQL / Supabase) ---
+## Funcionalidades
 
-SQLAlchemy>=2.0.0
-psycopg2-binary>=2.9.0
-python-dotenv>=1.0.0
+- **ETL Dinâmico:** Extração automatizada de dados históricos via Yahoo Finance.
+- **Banco de Dados Relacional:** Armazenamento robusto de séries temporais usando PostgreSQL (Supabase).
+- **Motor Matemático:** Simulação de Monte Carlo para identificação da alocação ideal (Máximo Sharpe).
+- **Dashboard Interativo:** Interface web reativa construída com Streamlit.
+- **Calculadora de Rebalanceamento:** Cálculo automático de ordens de compra e venda baseadas na carteira real.
 
-# --- Ambiente Jupyter e Exploração ---
+## Tecnologias Utilizadas
 
-ipykernel
-
-# --- Camada Visual e Web (Dashboard) ---
-
-matplotlib>=3.7.0
-seaborn>=0.12.0
-streamlit>=1.30.0
-
-# --- Ferramentas de Desenvolvimento e Qualidade ---
-
-black>=23.0.0
-flake8>=6.0.0
+Python, Pandas, Numpy, SQLAlchemy, PostgreSQL, Streamlit, Matplotlib.
